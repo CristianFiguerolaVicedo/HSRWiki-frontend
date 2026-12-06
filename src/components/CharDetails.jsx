@@ -963,6 +963,28 @@ const CharDetails = () => {
                             )}
                         </div>
 
+                        {char.build.recommendedStats && char.build.recommendedStats.length > 0 && (
+                            <div className="glass-panel p-6 border border-cyan-500/30">
+                                <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+                                    <h3 className="text-xl font-bold text-text-primary">Recommended Endgame Stats</h3>
+                                    {char.build.recommendedStatsSource && (
+                                        <span className="text-xs text-text-secondary">Source: {char.build.recommendedStatsSource}</span>
+                                    )}
+                                </div>
+                                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                                    {char.build.recommendedStats.map((target, index) => (
+                                        <div key={index} className="bg-bg-primary rounded-lg p-3 border border-border">
+                                            <h4 className="text-text-secondary text-sm font-medium">{target.stat}</h4>
+                                            <p className="text-text-primary font-semibold break-words">{target.value}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                                <p className="text-xs text-text-secondary mt-3">
+                                    Goals for endgame modes, not hard requirements: the best SPD in particular depends on your team.
+                                </p>
+                            </div>
+                        )}
+
                         {char.build.teams && char.build.teams.length > 0 && (
                             <div className="glass-panel p-6 border border-pink-500/30">
                                 <h3 className="text-xl font-bold mb-4 text-text-primary">Team Compositions</h3>
